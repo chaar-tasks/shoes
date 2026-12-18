@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VECTR — Precision Streetwear &amp; Performance Footwear</title>
+  <meta name="description" content="Shop VECTR's latest carbon-plated running shoes, architectural streetwear sneakers, and everyday comfort footwear.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="./css/animations.css">
+  <link rel="stylesheet" href="./css/responsive.css">
+</head>
+<body>
+  <div id="site-header-mount"></div>
+
+  <main>
+    <!-- C. HERO CAMPAIGN (SWIPER) -->
+    <section class="hero" aria-label="الحملة الرئيسية">
+      <div class="hero__content">
+        <span class="hero__eyebrow reveal-text" data-i18n="hero_eyebrow">الموسم 04 // دفع كربوني</span>
+        <h1 class="h1 hero__title reveal-text" data-i18n="hero_title">مصمم<br>للسرعة القصوى.</h1>
+        <p class="hero__subtitle reveal-text" data-i18n="hero_sub">تعرّف على حذاء Apex Carbon Runner. صفيحة كربون كاملة، نعل محقون بالنيتروجين، وتصميم عصري للشارع.</p>
+        <div class="hero__ctas reveal-text">
+          <a href="./pages/product.html?id=apex-carbon-01" class="btn btn--accent" data-i18n="hero_cta1">تسوق أبيكس كربون</a>
+          <a href="./pages/collections.html" class="btn btn--outline-white" data-i18n="hero_cta2">استكشف كل الإصدارات</a>
+        </div>
+      </div>
+      <div class="hero__media hero-swiper" id="hero-swiper">
+        <div class="hero-swiper__track" id="hero-swiper-track">
+          <img class="hero__image hero-swiper__slide is-active" src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=1400&q=85" alt="VECTR Apex Carbon Runner">
+          <img class="hero__image hero-swiper__slide" src="https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=1400&q=85" alt="VECTR Monolith Low 02">
+          <img class="hero__image hero-swiper__slide" src="https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?auto=format&fit=crop&w=1400&q=85" alt="VECTR Kinetic Pro Trainer">
+        </div>
+        <button type="button" class="hero-swiper__btn hero-swiper__btn--prev" id="hero-prev" aria-label="السابق">&#10094;</button>
+        <button type="button" class="hero-swiper__btn hero-swiper__btn--next" id="hero-next" aria-label="التالي">&#10095;</button>
+        <div class="hero-swiper__dots" id="hero-dots">
+          <button type="button" class="hero-swiper__dot is-active" data-slide="0" aria-label="شريحة 1"></button>
+          <button type="button" class="hero-swiper__dot" data-slide="1" aria-label="شريحة 2"></button>
+          <button type="button" class="hero-swiper__dot" data-slide="2" aria-label="شريحة 3"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- D. SHOP BY CATEGORY -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow" data-i18n="cat_eyebrow">Curated Divisions</span>
+            <h2 class="h2" data-i18n="cat_title">Shop By Category</h2>
+          </div>
+          <a href="./pages/collections.html" class="section-header__link" data-i18n="view_all">View All</a>
+        </div>
+        <div class="category-grid">
+          <a href="./pages/men.html" class="category-card reveal-up">
+            <img class="category-card__img" src="https://images.unsplash.com/photo-1551107696-a4b0c5a0d9a2?auto=format&fit=crop&w=700&q=80" alt="Men's Footwear" loading="lazy">
+            <div class="category-card__overlay"><h3 class="category-card__title" data-i18n="cat_men">Men</h3></div>
+          </a>
+          <a href="./pages/women.html" class="category-card reveal-up">
+            <img class="category-card__img" src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=700&q=80" alt="Women's Footwear" loading="lazy">
+            <div class="category-card__overlay"><h3 class="category-card__title" data-i18n="cat_women">Women</h3></div>
+          </a>
+          <a href="./pages/collections.html?category=Kids" class="category-card reveal-up">
+            <img class="category-card__img" src="https://images.unsplash.com/photo-1514989940723-e8e51635b782?auto=format&fit=crop&w=700&q=80" alt="Kids' Footwear" loading="lazy">
+            <div class="category-card__overlay"><h3 class="category-card__title" data-i18n="cat_kids">Kids</h3></div>
+          </a>
+          <a href="./pages/running.html" class="category-card reveal-up">
+            <img class="category-card__img" src="https://images.unsplash.com/photo-1608231387042-66d1773070a5?auto=format&fit=crop&w=700&q=80" alt="Running Shoes" loading="lazy">
+            <div class="category-card__overlay"><h3 class="category-card__title" data-i18n="cat_running">Running</h3></div>
+          </a>
+          <a href="./pages/sneakers.html" class="category-card reveal-up">
+            <img class="category-card__img" src="https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=700&q=80" alt="Lifestyle Sneakers" loading="lazy">
+            <div class="category-card__overlay"><h3 class="category-card__title" data-i18n="cat_lifestyle">Lifestyle</h3></div>
+          </a>
+          <a href="./pages/collections.html?category=Sports" class="category-card reveal-up">
+            <img class="category-card__img" src="https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?auto=format&fit=crop&w=700&q=80" alt="Training Shoes" loading="lazy">
+            <div class="category-card__overlay"><h3 class="category-card__title" data-i18n="cat_training">Training</h3></div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- E. TRENDING PRODUCTS -->
+    <section class="section section--off-white">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow" data-i18n="trend_eyebrow">Most Wanted</span>
+            <h2 class="h2" data-i18n="trend_title">Trending Now</h2>
+          </div>
+          <a href="./pages/collections.html" class="section-header__link" data-i18n="shop_all">Shop All</a>
+        </div>
+        <div class="product-grid" id="trending-grid"></div>
+      </div>
+    </section>
+
+    <!-- F. FEATURED CAMPAIGN -->
+    <section class="campaign-banner">
+      <img class="campaign-banner__img" src="https://images.unsplash.com/photo-1556906781-9a412961c28c?auto=format&fit=crop&w=1600&q=85" alt="VECTR Studio Monolith Series" loading="lazy">
+      <div class="container">
+        <div class="campaign-banner__content reveal-up">
+          <span class="eyebrow" style="color:var(--color-accent);" data-i18n="feat_eyebrow">Editorial Drop // Studio 02</span>
+          <h2 class="h2" data-i18n="feat_title">The Monolith<br>Leather Series</h2>
+          <p data-i18n="feat_sub">Minimalist court proportions crafted from full-grain Italian leather. Designed to age with character on every city block.</p>
+          <a href="./pages/sneakers.html" class="btn btn--accent" data-i18n="feat_cta">Explore Sneakers</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- G. BEST SELLERS CAROUSEL -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow" data-i18n="best_eyebrow">Community Favorites</span>
+            <h2 class="h2" data-i18n="best_title">Best Sellers</h2>
+          </div>
+          <div class="carousel-controls">
+            <button type="button" class="carousel-btn" id="carousel-prev" aria-label="Previous products">&larr;</button>
+            <button type="button" class="carousel-btn" id="carousel-next" aria-label="Next products">&rarr;</button>
+          </div>
+        </div>
+        <div class="carousel-track" id="bestsellers-carousel"></div>
+      </div>
+    </section>
+
+    <!-- H. SHOP BY LIFESTYLE -->
+    <section class="section section--dark">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow" data-i18n="life_eyebrow">Built For Every Pace</span>
+            <h2 class="h2" data-i18n="life_title">Shop By Lifestyle</h2>
+          </div>
+        </div>
+        <div class="lifestyle-grid">
+          <a href="./pages/sneakers.html" class="lifestyle-card reveal-up">
+            <img src="https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=700&q=80" alt="Streetwear" loading="lazy">
+            <div class="lifestyle-card__caption"><span>01</span><h3 class="h3" data-i18n="life_street">Streetwear</h3></div>
+          </a>
+          <a href="./pages/running.html" class="lifestyle-card reveal-up">
+            <img src="https://images.unsplash.com/photo-1608231387042-66d1773070a5?auto=format&fit=crop&w=700&q=80" alt="Running" loading="lazy">
+            <div class="lifestyle-card__caption"><span>02</span><h3 class="h3" data-i18n="life_run">Running</h3></div>
+          </a>
+          <a href="./pages/collections.html?category=Lifestyle" class="lifestyle-card reveal-up">
+            <img src="https://images.unsplash.com/photo-1460353581641-37baddab0fa2?auto=format&fit=crop&w=700&q=80" alt="Everyday Comfort" loading="lazy">
+            <div class="lifestyle-card__caption"><span>03</span><h3 class="h3" data-i18n="life_comfort">Everyday Comfort</h3></div>
+          </a>
+          <a href="./pages/collections.html?category=Sports" class="lifestyle-card reveal-up">
+            <img src="https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?auto=format&fit=crop&w=700&q=80" alt="Sports Performance" loading="lazy">
+            <div class="lifestyle-card__caption"><span>04</span><h3 class="h3" data-i18n="life_perf">Sports Performance</h3></div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- I. PROMOTIONAL SPLIT SECTION -->
+    <section class="section">
+      <div class="container">
+        <div class="split-grid">
+          <div class="split-card reveal-up">
+            <img src="https://images.unsplash.com/photo-1551107696-a4b0c5a0d9a2?auto=format&fit=crop&w=900&q=80" alt="Archive Sale" loading="lazy">
+            <div class="split-card__content">
+              <span class="eyebrow" style="color:var(--color-accent);" data-i18n="split1_eyebrow">Limited Time</span>
+              <h3 class="h2" data-i18n="split1_title">Archive Sale — Up to 30% Off</h3>
+              <p data-i18n="split1_sub">Select seasonal colorways and studio silhouettes.</p>
+              <a href="./pages/sale.html" class="btn btn--outline-white" data-i18n="split1_cta">Shop Sale</a>
+            </div>
+          </div>
+          <div class="split-card reveal-up">
+            <img src="https://images.unsplash.com/photo-1560769629-975ec94e6a86?auto=format&fit=crop&w=900&q=80" alt="Women's Edit" loading="lazy">
+            <div class="split-card__content">
+              <span class="eyebrow" style="color:var(--color-accent);" data-i18n="split2_eyebrow">New Season</span>
+              <h3 class="h2" data-i18n="split2_title">Women's Cloud Edit</h3>
+              <p data-i18n="split2_sub">Featherweight cushioning for studio-to-street transitions.</p>
+              <a href="./pages/women.html" class="btn btn--outline-white" data-i18n="split2_cta">Shop Women</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- J. BRAND BENEFITS -->
+    <section class="section--tight">
+      <div class="container">
+        <div class="benefits-grid">
+          <div class="benefit-item">
+            <div class="benefit-item__icon">⚡</div>
+            <div><h4 data-i18n="ben1_title">Fast Express Shipping</h4><p data-i18n="ben1_sub">Free 2-day delivery on all orders over $150.</p></div>
+          </div>
+          <div class="benefit-item">
+            <div class="benefit-item__icon">🔒</div>
+            <div><h4 data-i18n="ben2_title">Secure Payment</h4><p data-i18n="ben2_sub">256-bit encrypted checkout with Apple Pay &amp; Shop Pay.</p></div>
+          </div>
+          <div class="benefit-item">
+            <div class="benefit-item__icon">↩️</div>
+            <div><h4 data-i18n="ben3_title">30-Day Easy Returns</h4><p data-i18n="ben3_sub">Free size exchanges and hassle-free returns.</p></div>
+          </div>
+          <div class="benefit-item">
+            <div class="benefit-item__icon">✓</div>
+            <div><h4 data-i18n="ben4_title">100% Authentic</h4><p data-i18n="ben4_sub">Direct from VECTR Lab &amp; authorized studio partners.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- K. INSTAGRAM / SOCIAL GALLERY -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">@VECTRFOOTWEAR</span>
+            <h2 class="h2" data-i18n="social_title">Worn In The Wild</h2>
+          </div>
+          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="section-header__link" data-i18n="social_cta">Follow @VECTR</a>
+        </div>
+        <div class="social-grid">
+          <a href="./pages/collections.html" class="social-card"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=500&q=80" alt="Community look 1" loading="lazy"></a>
+          <a href="./pages/collections.html" class="social-card"><img src="https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=500&q=80" alt="Community look 2" loading="lazy"></a>
+          <a href="./pages/collections.html" class="social-card"><img src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=500&q=80" alt="Community look 3" loading="lazy"></a>
+          <a href="./pages/collections.html" class="social-card"><img src="https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?auto=format&fit=crop&w=500&q=80" alt="Community look 4" loading="lazy"></a>
+          <a href="./pages/collections.html" class="social-card"><img src="https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=500&q=80" alt="Community look 5" loading="lazy"></a>
+          <a href="./pages/collections.html" class="social-card"><img src="https://images.unsplash.com/photo-1551107696-a4b0c5a0d9a2?auto=format&fit=crop&w=500&q=80" alt="Community look 6" loading="lazy"></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- L. NEWSLETTER -->
+    <section class="section section--off-white">
+      <div class="container">
+        <div class="newsletter-box">
+          <span class="eyebrow" data-i18n="news_eyebrow">Early Access</span>
+          <h2 class="h2" style="margin-top:0.5rem;" data-i18n="news_title">Join The VECTR List</h2>
+          <p data-i18n="news_sub">Get first access to limited-edition drops, restocks, and 15% off your first pair.</p>
+          <form class="newsletter-form" onsubmit="event.preventDefault(); document.getElementById('newsletter-msg').textContent='تم اشتراكك بنجاح! تفقد بريدك الإلكتروني.'; this.reset();">
+            <input type="email" required placeholder="أدخل بريدك الإلكتروني" aria-label="Email address">
+            <button type="submit" class="btn btn--primary" data-i18n="news_btn">Subscribe</button>
+          </form>
+          <p class="newsletter-feedback" id="newsletter-msg" style="color:var(--color-success);"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="./js/products.js"></script>
+  <script src="./js/i18n.js"></script>
+  <script src="./js/cart.js"></script>
+  <script src="./js/wishlist.js"></script>
+  <script src="./js/animations.js"></script>
+  <script src="./js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Populate Trending Grid
+      const trendingGrid = document.getElementById('trending-grid');
+      if (trendingGrid) {
+        const trending = VECTR.PRODUCTS.filter(p => p.isTrending).slice(0, 4);
+        trendingGrid.innerHTML = trending.map(p => VECTR.renderProductCard(p)).join('');
+      }
+
+      // Populate Best Sellers Carousel
+      const carousel = document.getElementById('bestsellers-carousel');
+      if (carousel) {
+        const best = VECTR.PRODUCTS.filter(p => p.isBestSeller);
+        carousel.innerHTML = best.map(p => VECTR.renderProductCard(p)).join('');
+
+        document.getElementById('carousel-prev')?.addEventListener('click', () => {
+          carousel.scrollBy({ left: -340, behavior: 'smooth' });
+        });
+        document.getElementById('carousel-next')?.addEventListener('click', () => {
+          carousel.scrollBy({ left: 340, behavior: 'smooth' });
+        });
+
+        // Smooth drag interaction
+        let isDown = false, startX, scrollLeft;
+        carousel.addEventListener('mousedown', (e) => {
+          isDown = true;
+          carousel.classList.add('is-dragging');
+          startX = e.pageX - carousel.offsetLeft;
+          scrollLeft = carousel.scrollLeft;
+        });
+        carousel.addEventListener('mouseleave', () => { isDown = false; carousel.classList.remove('is-dragging'); });
+        carousel.addEventListener('mouseup', () => { isDown = false; carousel.classList.remove('is-dragging'); });
+        carousel.addEventListener('mousemove', (e) => {
+          if (!isDown) return;
+          e.preventDefault();
+          const x = e.pageX - carousel.offsetLeft;
+          carousel.scrollLeft = scrollLeft - (x - startX) * 1.4;
+        });
+      }
+
+      VECTR.Wishlist.updateUI();
+      VECTR.Animations.init();
+    });
+  </script>
+</body>
+</html>

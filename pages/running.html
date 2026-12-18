@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تشكيلة الجري — VECTR</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/animations.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <div id="site-header-mount"></div>
+  <main>
+    <section class="collection-hero">
+      <div class="container">
+        <span class="eyebrow">مختبر VECTR</span>
+        <h1 class="h1" style="margin-top:0.4rem;">أحذية الجري</h1>
+        <p style="color:var(--color-dark-gray);max-width:52ch;margin-top:0.75rem;">أحذية سباق بصفائح كربون، أحذية تدريب لجميع الأجواء، وأحذية مبطنة للتمارين اليومية.</p>
+      </div>
+    </section>
+    <section class="container" style="padding-block:var(--space-lg);">
+      <div class="collection-toolbar">
+        <strong id="collection-count">0 منتجات</strong>
+        <select id="sort-select" aria-label="ترتيب المنتجات" style="border:1px solid var(--color-black);padding:0.45rem 0.75rem;font-size:0.8125rem;">
+          <option value="featured">المميزة</option>
+          <option value="newest">الأحدث</option>
+          <option value="price-asc">السعر: من الأقل للأعلى</option>
+          <option value="price-desc">السعر: من الأعلى للأقل</option>
+        </select>
+      </div>
+      <div class="product-grid" id="collection-grid"></div>
+    </section>
+  </main>
+  <div id="site-footer-mount"></div>
+  <script src="../js/products.js"></script>
+  <script src="../js/i18n.js"></script>
+  <script src="../js/cart.js"></script>
+  <script src="../js/wishlist.js"></script>
+  <script src="../js/filters.js"></script>
+  <script src="../js/animations.js"></script>
+  <script src="../js/app.js"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => VECTR.Filters.init('running'));</script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تواصل معنا — VECTR</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/animations.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <div id="site-header-mount"></div>
+  <main class="container section">
+    <span class="eyebrow">الدعم</span>
+    <h1 class="h1" style="margin-block:0.4rem 2rem;">تواصل معنا</h1>
+    <div class="split-grid">
+      <form onsubmit="event.preventDefault(); VECTR.showToast('تم استلام رسالتك! سيرد فريقنا خلال 24 ساعة.'); this.reset();" style="display:grid;gap:1rem;">
+        <input type="text" required placeholder="الاسم الكامل" style="border:1px solid var(--color-black);padding:0.85rem 1rem;">
+        <input type="email" required placeholder="البريد الإلكتروني" style="border:1px solid var(--color-black);padding:0.85rem 1rem;">
+        <textarea rows="5" required placeholder="كيف يمكننا مساعدتك؟" style="border:1px solid var(--color-black);padding:0.85rem 1rem;"></textarea>
+        <button type="submit" class="btn btn--primary">إرسال الرسالة</button>
+      </form>
+      <div style="background:var(--color-off-white);padding:2rem;border:1px solid var(--color-light-gray);">
+        <h2 class="h4" style="margin-bottom:1rem;">المتجر الرئيسي والاستوديو</h2>
+        <p style="margin-bottom:0.75rem;"><strong>مختبر بورتلاند:</strong> 412 NW 13th Ave, Portland, OR 97209</p>
+        <p style="margin-bottom:0.75rem;"><strong>البريد الإلكتروني:</strong> support@vectrfootwear.com</p>
+        <p><strong>ساعات العمل:</strong> الإثنين – الجمعة، 9:00 صباحاً – 6:00 مساءً</p>
+      </div>
+    </div>
+  </main>
+  <div id="site-footer-mount"></div>
+  <script src="../js/products.js"></script>
+  <script src="../js/i18n.js"></script>
+  <script src="../js/cart.js"></script>
+  <script src="../js/wishlist.js"></script>
+  <script src="../js/animations.js"></script>
+  <script src="../js/app.js"></script>
+</body>
+</html>

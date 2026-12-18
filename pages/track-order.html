@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تتبع الطلب — VECTR</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/animations.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <div id="site-header-mount"></div>
+  <main class="container section" style="max-width:680px;">
+    <span class="eyebrow">حالة الطلب</span>
+    <h1 class="h1" style="margin-block:0.4rem 1.5rem;">تتبع طلبك</h1>
+    <form onsubmit="event.preventDefault(); document.getElementById('track-result').style.display='block';" style="display:grid;gap:1rem;margin-bottom:2rem;">
+      <input type="text" required placeholder="رقم الطلب (مثال: VCT-84920)" style="border:1px solid var(--color-black);padding:0.85rem 1rem;">
+      <input type="email" required placeholder="البريد الإلكتروني" style="border:1px solid var(--color-black);padding:0.85rem 1rem;">
+      <button type="submit" class="btn btn--primary">تتبع الطلب</button>
+    </form>
+    <div id="track-result" style="display:none;background:var(--color-off-white);padding:1.5rem;border:1px solid var(--color-black);">
+      <span class="badge badge--new" style="margin-bottom:0.75rem;">في الطريق</span>
+      <h3 class="h4">التوصيل المتوقع: خلال يومي عمل</h3>
+      <p style="font-size:0.875rem;color:var(--color-dark-gray);margin-top:0.4rem;">غادر مركز التوزيع في بورتلاند · الناقل: UPS Express</p>
+    </div>
+  </main>
+  <div id="site-footer-mount"></div>
+  <script src="../js/products.js"></script>
+  <script src="../js/i18n.js"></script>
+  <script src="../js/cart.js"></script>
+  <script src="../js/wishlist.js"></script>
+  <script src="../js/animations.js"></script>
+  <script src="../js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>إتمام الطلب — VECTR</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/animations.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <style>
+    .checkout-layout { display: grid; grid-template-columns: 1.4fr 1fr; gap: 2.5rem; align-items: start; }
+    .checkout-card { background: var(--color-off-white); border: 1px solid var(--color-light-gray); padding: 1.75rem; }
+    .checkout-form { display: grid; gap: 1rem; }
+    .checkout-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .checkout-input { width: 100%; border: 1px solid var(--color-black); padding: 0.8rem 1rem; font-size: 0.9rem; background: var(--color-white); }
+    .payment-option { display: flex; align-items: center; gap: 0.75rem; border: 1px solid var(--color-light-gray); padding: 0.9rem 1rem; cursor: pointer; background: var(--color-white); }
+    .payment-option:has(input:checked) { border-color: var(--color-black); font-weight: 600; }
+    @media (max-width: 900px) {
+      .checkout-layout, .checkout-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div id="site-header-mount"></div>
+  <main class="container section">
+    <span class="eyebrow">الدفع الآمن</span>
+    <h1 class="h1" style="margin-block:0.4rem 2rem;">إتمام الطلب</h1>
+
+    <div id="checkout-content" class="checkout-layout">
+      <form id="checkout-form" class="checkout-form">
+        <div class="checkout-card">
+          <h2 class="h4" style="margin-bottom:1rem;">1. بيانات الشحن والتوصيل</h2>
+          <div class="checkout-form">
+            <div class="checkout-row">
+              <input type="text" class="checkout-input" required placeholder="الاسم الأول">
+              <input type="text" class="checkout-input" required placeholder="اسم العائلة">
+            </div>
+            <input type="email" class="checkout-input" required placeholder="البريد الإلكتروني">
+            <input type="tel" class="checkout-input" required placeholder="رقم الجوال">
+            <input type="text" class="checkout-input" required placeholder="العنوان التفصيلي (الشارع، المبنى، الشقة)">
+            <div class="checkout-row">
+              <input type="text" class="checkout-input" required placeholder="المدينة">
+              <input type="text" class="checkout-input" required placeholder="الرمز البريدي (اختياري)">
+            </div>
+          </div>
+        </div>
+
+        <div class="checkout-card">
+          <h2 class="h4" style="margin-bottom:1rem;">2. طريقة الدفع</h2>
+          <div class="checkout-form">
+            <label class="payment-option">
+              <input type="radio" name="payment" value="card" checked>
+              <span>بطاقة ائتمان / مدى (Visa, Mastercard, Mada)</span>
+            </label>
+            <label class="payment-option">
+              <input type="radio" name="payment" value="applepay">
+              <span>Apple Pay</span>
+            </label>
+            <label class="payment-option">
+              <input type="radio" name="payment" value="cod">
+              <span>الدفع عند الاستلام</span>
+            </label>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn--primary btn--full" style="padding-block:1rem;font-size:1rem;">تأكيد الطلب الآن</button>
+      </form>
+
+      <aside class="checkout-card">
+        <h2 class="h4" style="margin-bottom:1rem;">ملخص الطلب</h2>
+        <div id="checkout-items" style="display:grid;gap:0.85rem;margin-bottom:1.25rem;"></div>
+        <div style="border-top:1px solid var(--color-light-gray);padding-top:1rem;display:grid;gap:0.5rem;font-size:0.9rem;">
+          <div style="display:flex;justify-content:space-between;"><span>المجموع الفرعي</span><strong id="co-subtotal">$0</strong></div>
+          <div style="display:flex;justify-content:space-between;"><span>الشحن</span><strong id="co-shipping">مجاني</strong></div>
+          <div style="display:flex;justify-content:space-between;font-size:1.1rem;border-top:1px solid var(--color-black);padding-top:0.75rem;margin-top:0.25rem;">
+            <strong>الإجمالي</strong>
+            <strong id="co-total">$0</strong>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <div id="checkout-success" style="display:none;text-align:center;padding:3rem 1.5rem;background:var(--color-off-white);border:1px solid var(--color-black);">
+      <span class="badge badge--new" style="margin-bottom:1rem;">تم تأكيد الطلب</span>
+      <h2 class="h2" style="margin-bottom:0.75rem;">شكراً لتسوقك من VECTR!</h2>
+      <p style="color:var(--color-dark-gray);margin-bottom:1.5rem;">رقم طلبك هو <strong id="co-order-id">#VCT-84920</strong>. سنرسل لك تفاصيل التتبع عبر البريد الإلكتروني قريباً.</p>
+      <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+        <a href="./track-order.html" class="btn btn--primary">تتبع الطلب</a>
+        <a href="./collections.html" class="btn btn--outline">متابعة التسوق</a>
+      </div>
+    </div>
+  </main>
+  <div id="site-footer-mount"></div>
+  <script src="../js/products.js"></script>
+  <script src="../js/i18n.js"></script>
+  <script src="../js/cart.js"></script>
+  <script src="../js/wishlist.js"></script>
+  <script src="../js/animations.js"></script>
+  <script src="../js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const items = VECTR.Cart.getItems();
+      const itemsEl = document.getElementById('checkout-items');
+
+      if (!items.length) {
+        document.getElementById('checkout-content').innerHTML = `
+          <div class="empty-state" style="grid-column:1/-1;">
+            <h2 class="h3">حقيبة التسوق فارغة</h2>
+            <p style="margin-bottom:1rem;">أضف بعض الأحذية أولاً لإتمام الطلب.</p>
+            <a href="./collections.html" class="btn btn--primary">تصفح المتجر</a>
+          </div>`;
+        return;
+      }
+
+      let subtotal = 0;
+      itemsEl.innerHTML = items.map((item) => {
+        const p = VECTR.getProductById(item.id);
+        subtotal += p.price * item.qty;
+        return `
+          <div style="display:flex;gap:0.75rem;align-items:center;">
+            <img src="${p.images[0]}" alt="${p.name}" style="width:56px;height:56px;object-fit:cover;border:1px solid var(--color-light-gray);">
+            <div style="flex:1;font-size:0.85rem;">
+              <a href="./product.html?id=${p.id}" style="font-weight:700;">${p.name}</a>
+              <div style="color:var(--color-dark-gray);">المقاس: ${item.size} · الكمية: ${item.qty}</div>
+            </div>
+            <strong>${VECTR.formatPrice(p.price * item.qty)}</strong>
+          </div>`;
+      }).join('');
+
+      const shipping = subtotal >= 150 ? 0 : 15;
+      document.getElementById('co-subtotal').textContent = VECTR.formatPrice(subtotal);
+      document.getElementById('co-shipping').textContent = shipping === 0 ? 'مجاني' : VECTR.formatPrice(shipping);
+      document.getElementById('co-total').textContent = VECTR.formatPrice(subtotal + shipping);
+
+      document.getElementById('checkout-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const orderId = '#VCT-' + Math.floor(10000 + Math.random() * 90000);
+        document.getElementById('co-order-id').textContent = orderId;
+        localStorage.removeItem('vectr_cart');
+        VECTR.Cart.updateBadge();
+        document.getElementById('checkout-content').style.display = 'none';
+        document.getElementById('checkout-success').style.display = 'block';
+      });
+    });
+  </script>
+</body>
+</html>

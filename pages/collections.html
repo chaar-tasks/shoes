@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>كل الأحذية — VECTR</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/animations.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <div id="site-header-mount"></div>
+  <main>
+    <section class="collection-hero">
+      <div class="container">
+        <span class="eyebrow">أرشيف VECTR</span>
+        <h1 class="h1" style="margin-top:0.4rem;">كل الأحذية</h1>
+        <p style="color:var(--color-dark-gray);max-width:52ch;margin-top:0.75rem;">استكشف مجموعتنا الكاملة من أحذية الجري الكربونية، السنيكرز الجلدية، وأحذية الراحة اليومية.</p>
+      </div>
+    </section>
+    <section class="container collection-layout">
+      <aside class="collection-sidebar" aria-label="تصفية المنتجات">
+        <div class="filter-group">
+          <h3 class="filter-group__title">المقاس (US)</h3>
+          <div class="size-grid">
+            <button type="button" class="size-pill" data-filter-size="6">6</button>
+            <button type="button" class="size-pill" data-filter-size="7">7</button>
+            <button type="button" class="size-pill" data-filter-size="8">8</button>
+            <button type="button" class="size-pill" data-filter-size="9">9</button>
+            <button type="button" class="size-pill" data-filter-size="10">10</button>
+            <button type="button" class="size-pill" data-filter-size="11">11</button>
+            <button type="button" class="size-pill" data-filter-size="12">12</button>
+            <button type="button" class="size-pill" data-filter-size="13">13</button>
+          </div>
+        </div>
+        <div class="filter-group">
+          <h3 class="filter-group__title">العلامة التجارية</h3>
+          <label style="display:flex;gap:0.5rem;margin-bottom:0.4rem;font-size:0.875rem;"><input type="checkbox" data-filter-brand value="VECTR LAB"> VECTR LAB</label>
+          <label style="display:flex;gap:0.5rem;margin-bottom:0.4rem;font-size:0.875rem;"><input type="checkbox" data-filter-brand value="VECTR STUDIO"> VECTR STUDIO</label>
+          <label style="display:flex;gap:0.5rem;margin-bottom:0.4rem;font-size:0.875rem;"><input type="checkbox" data-filter-brand value="AEROFORM"> AEROFORM</label>
+          <label style="display:flex;gap:0.5rem;font-size:0.875rem;"><input type="checkbox" data-filter-brand value="SOLARIS"> SOLARIS</label>
+        </div>
+        <div class="filter-group">
+          <h3 class="filter-group__title">الفئة</h3>
+          <label style="display:flex;gap:0.5rem;margin-bottom:0.4rem;font-size:0.875rem;"><input type="checkbox" data-filter-category value="Running"> جري</label>
+          <label style="display:flex;gap:0.5rem;margin-bottom:0.4rem;font-size:0.875rem;"><input type="checkbox" data-filter-category value="Sneakers"> سنيكرز</label>
+          <label style="display:flex;gap:0.5rem;margin-bottom:0.4rem;font-size:0.875rem;"><input type="checkbox" data-filter-category value="Lifestyle"> لايف ستايل</label>
+          <label style="display:flex;gap:0.5rem;font-size:0.875rem;"><input type="checkbox" data-filter-category value="Sports"> رياضي</label>
+        </div>
+        <div class="filter-group">
+          <h3 class="filter-group__title">الحد الأقصى للسعر</h3>
+          <input id="filter-price-range" type="range" min="80" max="250" value="250" style="width:100%;">
+          <span id="filter-price-label" style="font-size:0.8125rem;color:var(--color-dark-gray);">حتى $250</span>
+        </div>
+      </aside>
+      <div>
+        <div class="collection-toolbar">
+          <strong id="collection-count">0 منتجات</strong>
+          <div style="display:flex;gap:0.75rem;align-items:center;">
+            <button type="button" class="btn btn--outline btn--sm" data-layout-toggle="grid">شبكة</button>
+            <button type="button" class="btn btn--outline btn--sm" data-layout-toggle="list">قائمة</button>
+            <select id="sort-select" aria-label="ترتيب المنتجات" style="border:1px solid var(--color-black);padding:0.45rem 0.75rem;font-size:0.8125rem;">
+              <option value="featured">المميزة</option>
+              <option value="newest">الأحدث</option>
+              <option value="popular">الأكثر شعبية</option>
+              <option value="price-asc">السعر: من الأقل للأعلى</option>
+              <option value="price-desc">السعر: من الأعلى للأقل</option>
+            </select>
+          </div>
+        </div>
+        <div class="active-chips" id="active-filter-chips"></div>
+        <div class="product-grid" id="collection-grid"></div>
+      </div>
+    </section>
+  </main>
+  <div id="site-footer-mount"></div>
+  <script src="../js/products.js"></script>
+  <script src="../js/i18n.js"></script>
+  <script src="../js/cart.js"></script>
+  <script src="../js/wishlist.js"></script>
+  <script src="../js/filters.js"></script>
+  <script src="../js/animations.js"></script>
+  <script src="../js/app.js"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => VECTR.Filters.init('all'));</script>
+</body>
+</html>

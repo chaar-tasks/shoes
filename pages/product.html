@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تفاصيل المنتج — VECTR</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/animations.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <div id="site-header-mount"></div>
+  <main class="container">
+    <div id="pdp-root" class="pdp-grid"></div>
+
+    <section class="section" style="border-top:1px solid var(--color-light-gray);">
+      <div class="section-header"><h2 class="h3">أحذية ذات صلة</h2></div>
+      <div class="product-grid" id="related-grid"></div>
+    </section>
+
+    <section class="section" id="recent-section" style="display:none;border-top:1px solid var(--color-light-gray);">
+      <div class="section-header"><h2 class="h3">شاهدته مؤخراً</h2></div>
+      <div class="product-grid" id="recent-grid"></div>
+    </section>
+  </main>
+
+  <!-- Size Guide Modal -->
+  <div class="modal" id="size-guide-modal" role="dialog" aria-modal="true" aria-label="دليل المقاسات">
+    <div class="modal__dialog" style="padding:2rem;">
+      <button type="button" class="modal__close" onclick="VECTR.closeAllOverlays()" aria-label="إغلاق">&times;</button>
+      <h2 class="h3" style="margin-bottom:1rem;">دليل مقاسات أحذية VECTR</h2>
+      <p style="font-size:0.875rem;color:var(--color-dark-gray);margin-bottom:1.25rem;">مقاس قياسي مضبوط. إذا كان مقاسك بين رقمين، ننصح باختيار 0.5 أكبر لأحذية الجري.</p>
+      <table style="width:100%;border-collapse:collapse;font-size:0.875rem;text-align:left;">
+        <thead><tr style="border-bottom:2px solid var(--color-black);"><th style="padding:0.6rem;">US</th><th>UK</th><th>EU</th><th>CM</th></tr></thead>
+        <tbody>
+          <tr style="border-bottom:1px solid var(--color-light-gray);"><td style="padding:0.6rem;">7</td><td>6</td><td>40</td><td>25.0</td></tr>
+          <tr style="border-bottom:1px solid var(--color-light-gray);"><td style="padding:0.6rem;">8</td><td>7</td><td>41</td><td>26.0</td></tr>
+          <tr style="border-bottom:1px solid var(--color-light-gray);"><td style="padding:0.6rem;">9</td><td>8</td><td>42.5</td><td>27.0</td></tr>
+          <tr style="border-bottom:1px solid var(--color-light-gray);"><td style="padding:0.6rem;">10</td><td>9</td><td>44</td><td>28.0</td></tr>
+          <tr style="border-bottom:1px solid var(--color-light-gray);"><td style="padding:0.6rem;">11</td><td>10</td><td>45</td><td>29.0</td></tr>
+          <tr><td style="padding:0.6rem;">12</td><td>11</td><td>46</td><td>30.0</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div id="site-footer-mount"></div>
+  <script src="../js/products.js"></script>
+  <script src="../js/i18n.js"></script>
+  <script src="../js/cart.js"></script>
+  <script src="../js/wishlist.js"></script>
+  <script src="../js/animations.js"></script>
+  <script src="../js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const id = new URLSearchParams(window.location.search).get('id') || VECTR.PRODUCTS[0].id;
+      const p = VECTR.getProductById(id);
+      document.title = `${p.name} — VECTR`;
+      VECTR.Wishlist.addRecentlyViewed(p.id);
+
+      let selectedSize = p.sizes[2] || p.sizes[0];
+      let selectedColor = p.colors[0].name;
+      let qty = 1;
+
+      const root = document.getElementById('pdp-root');
+      root.innerHTML = `
+        <div>
+          <div class="pdp-gallery__main" id="pdp-zoom-box">
+            <img id="pdp-main-img" src="${p.images[0]}" alt="${p.name}">
+          </div>
+          <div class="pdp-gallery__thumbs">
+            ${p.images.map((img, i) => `<button type="button" class="pdp-thumb ${i === 0 ? 'is-active' : ''}" onclick="document.getElementById('pdp-main-img').src='${img}';document.querySelectorAll('.pdp-thumb').forEach(t=>t.classList.remove('is-active'));this.classList.add('is-active');"><img src="${img}" alt="${p.name} view ${i + 1}" style="width:100%;height:100%;object-fit:cover;"></button>`).join('')}
+          </div>
+        </div>
+        <div class="pdp-info">
+          <span class="eyebrow">${p.brand} · ${p.category}</span>
+          <h1 class="h2" style="margin-block:0.4rem 0.75rem;">${p.name}</h1>
+          <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:1.25rem;">
+            <strong style="font-size:1.5rem;">${VECTR.formatPrice(p.price)}</strong>
+            ${p.compareAtPrice ? `<span style="text-decoration:line-through;color:var(--color-mid-gray);font-size:1.125rem;">${VECTR.formatPrice(p.compareAtPrice)}</span>` : ''}
+          </div>
+          <p style="color:var(--color-dark-gray);margin-bottom:1.5rem;">${p.description}</p>
+
+          <div style="margin-bottom:1.25rem;">
+            <span class="eyebrow" style="display:block;margin-bottom:0.5rem;">اللون: <strong id="pdp-color-name">${selectedColor}</strong></span>
+            <div style="display:flex;gap:0.6rem;">
+              ${p.colors.map((c, idx) => `<button type="button" class="color-dot" title="${c.name}" style="width:26px;height:26px;background:${c.hex};outline:${idx === 0 ? '2px solid var(--color-black)' : 'none'};outline-offset:2px;" onclick="document.getElementById('pdp-color-name').textContent='${c.name}';window._pdpColor='${c.name}';"></button>`).join('')}
+            </div>
+          </div>
+
+          <div style="margin-bottom:1.5rem;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem;">
+              <span class="eyebrow">اختر المقاس (US)</span>
+              <button type="button" onclick="document.getElementById('size-guide-modal').classList.add('is-open');document.getElementById('global-backdrop').classList.add('is-open');" style="font-size:0.75rem;text-decoration:underline;font-weight:600;">دليل المقاسات</button>
+            </div>
+            <div class="size-grid" id="pdp-sizes">
+              ${p.sizes.map((s) => `<button type="button" class="size-pill ${s === selectedSize ? 'is-active' : ''}" onclick="document.querySelectorAll('#pdp-sizes .size-pill').forEach(b=>b.classList.remove('is-active'));this.classList.add('is-active');window._pdpSize='${s}';">${s}</button>`).join('')}
+            </div>
+          </div>
+
+          <div style="display:flex;gap:0.75rem;margin-bottom:0.75rem;">
+            <div class="cart-item__qty" style="height:48px;">
+              <button type="button" onclick="const el=document.getElementById('pdp-qty');el.textContent=Math.max(1,Number(el.textContent)-1);">-</button>
+              <span id="pdp-qty">1</span>
+              <button type="button" onclick="const el=document.getElementById('pdp-qty');el.textContent=Number(el.textContent)+1;">+</button>
+            </div>
+            <button type="button" class="btn btn--primary" style="flex:1;" onclick="VECTR.Cart.addItem('${p.id}', window._pdpSize || '${selectedSize}', window._pdpColor || '${selectedColor}', Number(document.getElementById('pdp-qty').textContent))">أضف إلى الحقيبة</button>
+            <button type="button" class="btn btn--outline" data-wishlist-btn="${p.id}" onclick="VECTR.Wishlist.toggle('${p.id}')" aria-label="حفظ في المفضلة">♡</button>
+          </div>
+          <button type="button" class="btn btn--accent btn--full" onclick="VECTR.Cart.addItem('${p.id}', window._pdpSize || '${selectedSize}', window._pdpColor || '${selectedColor}', Number(document.getElementById('pdp-qty').textContent)); window.location.href='./cart.html';">اشترِ الآن</button>
+
+          <div style="margin-top:2rem;border-top:1px solid var(--color-light-gray);padding-top:1.25rem;">
+            <h3 class="h4" style="margin-bottom:0.75rem;">المواصفات</h3>
+            <dl style="display:grid;grid-template-columns:120px 1fr;gap:0.5rem;font-size:0.875rem;">
+              ${Object.entries(p.specs).map(([k, v]) => `<dt style="color:var(--color-dark-gray);">${k}</dt><dd style="font-weight:600;">${v}</dd>`).join('')}
+            </dl>
+          </div>
+        </div>`;
+
+      // Image hover zoom
+      const zoomBox = document.getElementById('pdp-zoom-box');
+      const mainImg = document.getElementById('pdp-main-img');
+      zoomBox.addEventListener('mousemove', (e) => {
+        const rect = zoomBox.getBoundingClientRect();
+        const x = ((e.clientX - rect.left) / rect.width) * 100;
+        const y = ((e.clientY - rect.top) / rect.height) * 100;
+        mainImg.style.transformOrigin = `${x}% ${y}%`;
+        mainImg.style.transform = 'scale(1.6)';
+      });
+      zoomBox.addEventListener('mouseleave', () => {
+        mainImg.style.transform = 'scale(1)';
+      });
+
+      // Related & Recently Viewed
+      const related = VECTR.PRODUCTS.filter((item) => item.id !== p.id).slice(0, 4);
+      document.getElementById('related-grid').innerHTML = related.map((item) => VECTR.renderProductCard(item)).join('');
+
+      const recent = VECTR.Wishlist.getRecentlyViewed(p.id);
+      if (recent.length) {
+        document.getElementById('recent-section').style.display = 'block';
+        document.getElementById('recent-grid').innerHTML = recent.map((item) => VECTR.renderProductCard(item)).join('');
+      }
+      VECTR.Wishlist.updateUI();
+      VECTR.Animations.init();
+    });
+  </script>
+</body>
+</html>

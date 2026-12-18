@@ -1,0 +1,323 @@
+/* ==========================================================================
+   VECTR FOOTWEAR — ANIMATIONS & MICRO-INTERACTIONS
+   ========================================================================== */
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.hero__floating-tag {
+  animation: floatSlow 4s ease-in-out infinite;
+}
+
+/* Hero Text Reveal */
+.reveal-text {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out);
+}
+
+.reveal-text.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Image Clip-Path Reveal */
+.reveal-clip {
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 0.85s var(--ease-out);
+}
+
+.reveal-clip.is-visible {
+  clip-path: inset(0 0 0 0);
+}
+
+/* Scroll-Triggered Stagger */
+.reveal-up {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s var(--ease-out), transform 0.6s var(--ease-out);
+}
+
+.reveal-up.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Respect Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .reveal-text,
+  .reveal-clip,
+  .reveal-up {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
+}
+
+/* ==========================================================================
+   3D SPATIAL HERO STAGE
+   ========================================================================== */
+.hero--3d {
+  position: relative;
+  min-height: calc(100vh - var(--header-height));
+  background: radial-gradient(circle at 25% 50%, #1d1f16 0%, #0d0d0d 65%);
+  color: var(--color-white);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  padding-block: 4rem;
+}
+
+.hero__grid-bg {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(204, 255, 0, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(204, 255, 0, 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+  transform: perspective(700px) rotateX(60deg) translateY(120px) scale(1.6);
+  transform-origin: center bottom;
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.hero__glow {
+  position: absolute;
+  width: 520px;
+  height: 520px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(204, 255, 0, 0.22) 0%, transparent 70%);
+  top: 50%;
+  left: 22%;
+  transform: translate(-50%, -50%);
+  filter: blur(40px);
+  pointer-events: none;
+}
+
+.hero__container {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+.hero__stage {
+  perspective: 1200px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.hero__card-3d {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  aspect-ratio: 1 / 1;
+  transform-style: preserve-3d;
+  transition: transform 0.18s ease-out;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero__ring-3d {
+  position: absolute;
+  width: 78%;
+  height: 78%;
+  border-radius: 50%;
+  border: 1.5px dashed rgba(204, 255, 0, 0.35);
+  transform: translateZ(-20px) rotateX(68deg);
+  animation: heroRingSpin 18s linear infinite;
+}
+
+.hero__image-3d {
+  width: 88%;
+  height: 88%;
+  object-fit: cover;
+  border-radius: 24px;
+  box-shadow: 0 35px 80px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.08);
+  transform: translateZ(50px);
+  animation: heroFloat3D 5.5s ease-in-out infinite;
+}
+
+.hero__float-badge {
+  position: absolute;
+  background: rgba(13, 13, 13, 0.78);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(204, 255, 0, 0.35);
+  color: var(--color-white);
+  padding: 0.65rem 1rem;
+  border-radius: 12px;
+  display: grid;
+  gap: 0.15rem;
+  transform: translateZ(90px);
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.4);
+  animation: heroBadgeFloat 4.5s ease-in-out infinite;
+}
+
+.hero__float-badge span {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.95rem;
+  color: var(--color-accent);
+}
+
+.hero__float-badge small {
+  font-size: 0.72rem;
+  color: var(--color-light-gray);
+}
+
+.hero__float-badge--top {
+  top: 8%;
+  right: 2%;
+}
+
+.hero__float-badge--bottom {
+  bottom: 10%;
+  left: 2%;
+  animation-delay: -2.2s;
+}
+
+@keyframes heroFloat3D {
+  0%, 100% {
+    transform: translateZ(50px) translateY(0px) rotateZ(-2deg);
+  }
+  50% {
+    transform: translateZ(75px) translateY(-16px) rotateZ(2deg);
+  }
+}
+
+@keyframes heroBadgeFloat {
+  0%, 100% {
+    transform: translateZ(90px) translateY(0px);
+  }
+  50% {
+    transform: translateZ(105px) translateY(-8px);
+  }
+}
+
+@keyframes heroRingSpin {
+  from {
+    transform: translateZ(-20px) rotateX(68deg) rotateZ(0deg);
+  }
+  to {
+    transform: translateZ(-20px) rotateX(68deg) rotateZ(360deg);
+  }
+}
+
+@media (max-width: 900px) {
+  .hero__container {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  .hero__ctas {
+    justify-content: center;
+  }
+  .hero__card-3d {
+    max-width: 360px;
+  }
+}
+
+/* ==========================================================================
+   HERO SWIPER SLIDER
+   ========================================================================== */
+.hero-swiper {
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-swiper__track {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-swiper__slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.65s ease, transform 0.8s ease;
+  pointer-events: none;
+}
+
+.hero-swiper__slide.is-active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.hero-swiper__btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 5;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: rgba(13, 13, 13, 0.65);
+  color: var(--color-white);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.hero-swiper__btn:hover {
+  background: var(--color-black);
+}
+
+.hero-swiper__btn--prev { left: 1rem; }
+.hero-swiper__btn--next { right: 1rem; }
+
+.hero-swiper__dots {
+  position: absolute;
+  bottom: 1.25rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  display: flex;
+  gap: 0.5rem;
+}
+
+.hero-swiper__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.4);
+  border: none;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.hero-swiper__dot.is-active {
+  width: 26px;
+  border-radius: 999px;
+  background: var(--color-accent);
+}
